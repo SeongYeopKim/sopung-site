@@ -3,7 +3,7 @@
 「소풍」 앱이 받는 날씨·축제 파일과 소개·개인정보처리방침 쪽. 이 폴더의 내용을 통째로 공개 저장소의 맨 위에 복사한다. 공개 저장소이므로 비밀값·비공개 내용을 넣지 않는다.
 
 ## 지금 상태 (2026-12-29)
-https://github.com/SeongYeopKim/sopung-site 에 올렸고 `https://seongyeopkim.github.io/sopung-site/v1/daily.json`이 열린다. 문의 메일과 시행일이 없어 `docs/privacy.html`과 소개 쪽의 처리방침 링크는 아직 뺐다.
+https://github.com/SeongYeopKim/sopung-site 에 올렸고 `https://seongyeopkim.github.io/sopung-site/v1/daily.json`이 열린다. 처리방침은 `https://seongyeopkim.github.io/sopung-site/privacy.html`이다. 스토어에 제출하는 날 「시행일」을 그날 날짜로 바꿔 다시 올린다.
 
 ## 올리는 순서
 1. data.go.kr에서 세 API를 활용신청한다: 기상청 단기예보(15084084), 한국관광공사 국문 관광정보(15101578), 영문 관광정보(15101753).
