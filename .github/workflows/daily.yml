@@ -1,0 +1,48 @@
+# 날씨·축제 파일을 하루 두 번 만들어 GitHub Pages로 낸다.
+# GITHUB_TOKEN으로 한 커밋은 가지 배포 방식의 Pages를 다시 만들지 않으므로,
+# 같은 작업에서 바로 올린다(Settings → Pages → Source: GitHub Actions).
+name: daily
+on:
+  schedule:
+    - cron: "40 8,20 * * *"   # UTC. 한국 시간 17:40, 05:40
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["docs/**"]        # 소개·처리방침만 고친 때는 올리기만 한다
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 날씨·축제 모으기
+        if: github.event_name != 'push'
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 build_daily.py
+      - name: 바뀌었으면 커밋
+        if: github.event_name != 'push'
+        run: |
+          git add docs/v1/daily.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "daily.json 갱신"
+          git pull -q --rebase
+          git push -q
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
