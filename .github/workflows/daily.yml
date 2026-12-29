@@ -19,7 +19,7 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45  # 해외 서버에서 공공데이터가 느리다(12-29 첫 실행 9분 반)
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
